@@ -1,0 +1,60 @@
+[include]
+	path = ~/.gitalias/gitalias.txt
+
+[user]
+	name = Edward Allen
+	email = hi@eallen.me
+
+[core]
+	editor = code --wait
+	pager = delta
+
+[credential]
+	helper = store
+
+[init]
+	defaultBranch = main
+
+[pull]
+	ff = only
+
+[push]
+	default = current
+
+[fetch]
+	prune = true
+
+[commit]
+	gpgsign = true
+
+[merge]
+	conflictstyle = diff3
+
+[diff]
+	colorMoved = default
+
+[rerere]
+	enabled = true
+
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+	navigate = true
+	light = false
+	line-numbers = true
+	zero-style = dim syntax normal
+	plus-style = syntax normal
+	minus-style = dim syntax dim auto
+
+[alias]
+	sync = !git fetch --all --prune && git pull
+	default = !git remote show origin | sed -n '/HEAD branch/s/.*: //p'
+	obliterate = !git branch | grep -v \\* | xargs git branch -D
+	recent = !git branch --sort=-committerdate --format='%(refname:lstrip=2)' \
+		| fzf --reverse --preview='git diff remotes/origin/HEAD...{1} | delta' --preview-window='right:70%' \
+		| xargs git checkout
+	grab = !git branch -r --sort=-committerdate --format='%(refname:lstrip=2)' \
+		| fzf --reverse --preview='git diff remotes/origin/HEAD...{1} | delta' --preview-window='right:70%' \
+		| sed 's/origin\\///' \
+		| xargs git checkout

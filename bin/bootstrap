@@ -1,0 +1,92 @@
+#!/bin/bash
+set -euo pipefail
+
+VERBOSE=${VERBOSE:-}
+
+c_reset='\033[0m'
+c_green='\033[0;32m'
+c_dim='\033[2m'
+c_undim='\033[22m'
+
+green() { echo -e "${c_green}$*${c_reset}"; }
+dim() { echo -e "${c_dim}$*${c_undim}"; }
+head() { echo -e "$(green '##') $*"; }
+indent() { sed 's/^/  /'; }
+
+quietly() {
+    if [[ $VERBOSE ]]; then
+        dim "$@"
+        "$@" 2>&1
+    else
+        out=$(mktemp)
+        if "$@" >"$out" 2>&1; then
+            rm "$out"
+        else
+            code=$?
+            dim "$@"
+            cat "$out"
+            rm "$out"
+            return $code
+        fi
+    fi
+}
+
+head set up .dotfiles
+{
+    if [[ -d "$HOME/.dotfiles" ]]; then
+        quietly git --git-dir="$HOME/.dotfiles" --work-tree="$HOME" pull
+    else
+        quietly git clone --bare git@github.com:xrossb/dotfiles-osx.git "$HOME/.dotfiles"
+        quietly git --git-dir="$HOME/.dotfiles" --work-tree="$HOME" stash
+        quietly git --git-dir="$HOME/.dotfiles" --work-tree="$HOME" checkout
+    fi
+
+    quietly . ~/.zshenv
+    quietly . ~/.zshrc
+} | indent
+
+head brew packages
+{
+    for package in \
+        bat \
+        font-cascadia-code \
+        font-cascadia-mono \
+        font-fira-code \
+        font-fira-mono \
+        font-fira-sans \
+        fzf \
+        go \
+        iterm2 \
+        z
+    do
+        echo $package
+        quietly brew install $package | indent
+    done
+} | indent
+
+head set up gitalias/gitalias
+{
+    if [[ -d "$HOME/.gitalias" ]]; then
+        quietly git -C "$HOME/.gitalias" pull
+    else
+        quietly git clone --depth=1 https://github.com/GitAlias/gitalias.git "$HOME/.gitalias"
+    fi
+} | indent
+
+head install rust
+{
+    quietly mkdir -p ~/.installers
+    quietly curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs -o ~/.installers/rustup.sh
+    quietly chmod +x ~/.installers/rustup.sh
+    quietly ~/.installers/rustup.sh --profile default --no-modify-path -y
+} | indent
+
+head cargo crates
+{
+    for crate in \
+        git-delta
+    do
+        echo $crate
+        quietly cargo install $crate | indent
+    done
+} | indent
