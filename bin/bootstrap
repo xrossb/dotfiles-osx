@@ -42,7 +42,6 @@ head set up .dotfiles
     fi
 
     quietly . ~/.zshenv
-    quietly . ~/.zshrc
 } | indent
 
 head brew packages
