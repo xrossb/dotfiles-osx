@@ -14,7 +14,7 @@ include /opt/homebrew/etc/profile.d/z.sh
 include /opt/homebrew/opt/fzf/shell/completion.zsh
 include /opt/homebrew/opt/fzf/shell/key-bindings.zsh
 
-alias ls='ls --color=auto --group-directories-first -vAFh'
+alias ls='ls --color=auto -vAFh'
 alias dir='dir --color=auto'
 alias vdir='vdir --color=auto'
 
