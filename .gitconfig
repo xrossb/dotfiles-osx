@@ -4,9 +4,10 @@
 [user]
 	name = Edward Allen
 	email = hi@eallen.me
+	signingkey = 9EF055B87DCD7B3F
 
 [core]
-	editor = code --wait
+	editor = hx
 	pager = delta
 
 [credential]
@@ -58,3 +59,10 @@
 		| fzf --reverse --preview='git diff remotes/origin/HEAD...{1} | delta' --preview-window='right:70%' \
 		| sed 's/origin\\///' \
 		| xargs git checkout
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[tag]
+	gpgSign = true
