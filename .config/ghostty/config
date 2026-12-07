@@ -1,0 +1,14 @@
+font-family = "Cascadia Code"
+font-size = 16
+theme = "ayu"
+command = "/opt/homebrew/bin/tmux"
+window-padding-x = 4
+window-padding-y = 4
+window-padding-balance = true
+window-padding-color = extend-always
+window-theme = ghostty
+window-height = 40
+window-width = 80
+# macos-titlebar-style = tabs
+confirm-close-surface = false
+macos-option-as-alt = true

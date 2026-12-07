@@ -1,0 +1,36 @@
+theme = 'github_dark'
+
+[editor]
+bufferline = 'multiple'
+color-modes = true
+line-number = 'relative'
+preview-completion-insert = false
+rulers = [80, 100]
+trim-final-newlines = true
+trim-trailing-whitespace = true
+
+[editor.cursor-shape]
+insert = 'bar'
+
+[editor.indent-guides]
+character = '▏'
+render = true
+skip-levels = 1
+
+[editor.inline-diagnostics]
+cursor-line = 'warning'
+other-lines = 'error'
+
+[editor.lsp]
+display-progress-messages = true
+
+[editor.soft-wrap]
+enable = true
+
+[keys]
+[keys.insert]
+C-space = 'completion'
+
+[keys.normal]
+[keys.normal.space]
+space = 'file_picker'
