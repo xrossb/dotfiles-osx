@@ -1,7 +1,6 @@
 theme = 'github_dark'
 
 [editor]
-bufferline = 'multiple'
 color-modes = true
 line-number = 'relative'
 preview-completion-insert = false
@@ -11,6 +10,9 @@ trim-trailing-whitespace = true
 
 [editor.cursor-shape]
 insert = 'bar'
+
+[editor.file-picker]
+hidden = false
 
 [editor.indent-guides]
 character = '▏'
@@ -27,10 +29,11 @@ display-progress-messages = true
 [editor.soft-wrap]
 enable = true
 
-[keys]
 [keys.insert]
 C-space = 'completion'
 
-[keys.normal]
 [keys.normal.space]
 space = 'file_picker'
+e = ":grove-focus!"
+E = ":grove-visibility-toggle!"
+o = ":oil"
