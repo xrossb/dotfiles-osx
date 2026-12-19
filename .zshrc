@@ -1,23 +1,40 @@
 include() {
-    [ -f "$1" ] && . "$1"
+  [ -f "$1" ] && . "$1"
 }
 
 # Don't use xterm-ghostty. Many applications fail to detect this terminal.
 if [[ "$TERM" == "xterm-ghostty" ]]; then
-    export TERM="xterm-256color"
+  export TERM="xterm-256color"
 fi
 
-eval "$(starship init zsh)"
+# .local/bin
+export PATH="$HOME/.local/bin:$PATH"
 
+# Golang
+export GOPATH="$HOME/go"
+export GOBIN="$GOPATH/bin"
+export PATH="$GOBIN:$PATH"
+
+# Prompt
+[ -x "$(which starship)" ] && eval "$(starship init zsh)"
+
+# bat
+[ -x "$(which bat)" ] && alias cat="bat --plain"
+
+# Rust
+include ~/.cargo/env
+
+# Orbstack
+include ~/.orbstack/shell/init.zsh
+
+# z
 include /opt/homebrew/etc/profile.d/z.sh
 
+# fzf
 include /opt/homebrew/opt/fzf/shell/completion.zsh
 include /opt/homebrew/opt/fzf/shell/key-bindings.zsh
 
 alias ls='ls --color=auto -vAFh'
-alias dir='dir --color=auto'
-alias vdir='vdir --color=auto'
-
 alias ll='ls -al'
 alias la='ls -A'
 alias l='ls -CF'
@@ -32,10 +49,7 @@ alias gds='git diff --staged'
 alias gs='git status'
 alias gsw='git switch'
 
-[ -x "$(which bat)" ] && alias cat=bat
+alias dot='git "--git-dir=$HOME/.dotfiles" "--work-tree=$HOME"'
 
-[ -x "$(command -v nvim)" ] && alias vi=nvim vim=nvim
-
-alias dot="git --git-dir=$HOME/.dotfiles --work-tree=$HOME"
-
-eval "$(fnm env --use-on-cd --shell zsh)"
+# Setup completions.
+autoload -Uz compinit && compinit
