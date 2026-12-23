@@ -2,5 +2,9 @@
 command = "steel-language-server"
 
 [[language]]
+name = "make"
+indent = { tab-width = 2, unit = "\t" }
+
+[[language]]
 name = "scheme"
 language-servers = ["steel-language-server"]

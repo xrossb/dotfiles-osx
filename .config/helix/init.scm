@@ -1,6 +1,7 @@
 (require "helix/keymaps.scm")
 
 (require "grove/grove.scm")
+(require "helix-file-watcher/file-watcher.scm")
 (require "oil/oil.scm")
 
 (grove-start!
@@ -23,3 +24,5 @@
 (define all-keymaps (deep-copy-global-keybindings))
 (merge-keybindings all-keymaps oil-keymaps)
 (set-global-buffer-or-extension-keymap (hash OIL-BUFFER-NAME all-keymaps))
+
+(spawn-watcher)
